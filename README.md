@@ -1,7 +1,7 @@
 # liblistenbrainz
 
 *liblistenbrainz* is a simple Python library for the
-[ListenBrainz Web API](https://listenbrainz.readthedocs.io/en/production/dev/api/).
+[ListenBrainz Web API](https://listenbrainz.readthedocs.io/en/latest/users/api/index.html).
 
 liblistenbrainz will help you start getting data from and submitting data to
 [ListenBrainz](https://listenbrainz.org>) very quickly.
