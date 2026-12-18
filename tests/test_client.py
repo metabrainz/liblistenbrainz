@@ -284,6 +284,45 @@ class ListenBrainzClientTestCase(unittest.TestCase):
         with self.assertRaises(errors.ListenBrainzAPIException):
             self.client.get_listens('iliekcomputers')
 
+    @requests_mock.Mocker()
+    def test_get_user_stats(self, m):
+        endpoints = (
+            (self.client.get_user_artists, 'artists'),
+            (self.client.get_user_recordings, 'recordings'),
+            (self.client.get_user_releases, 'releases'),
+            (self.client.get_user_release_groups, 'release-groups'),
+        )
+        for get_stats, endpoint in endpoints:
+            with self.subTest(endpoint=endpoint):
+                url = f'https://api.listenbrainz.org/1/stats/user/alice/{endpoint}'
+                response = {'payload': {endpoint.replace('-', '_'): [{'listen_count': 42}]}}
+                m.get(url + '?count=10&offset=5&range=month', complete_qs=True, json=response)
+
+                result = get_stats('alice', count=10, offset=5, time_range='month')
+                self.assertEqual(result, response)
+
+    @requests_mock.Mocker()
+    def test_get_user_stats_no_content(self, m):
+        m.get('https://api.listenbrainz.org/1/stats/user/alice/artists'
+              '?count=25&offset=0&range=all_time', complete_qs=True, status_code=204)
+
+        self.assertIsNone(self.client.get_user_artists('alice'))
+
+    @requests_mock.Mocker()
+    def test_get_user_stats_invalid_time_range(self, m):
+        with self.assertRaisesRegex(errors.ListenBrainzException, 'Invalid time range'):
+            self.client.get_user_artists('alice', time_range='day')
+        self.assertFalse(m.called)
+
+    @requests_mock.Mocker()
+    def test_get_user_stats_api_error(self, m):
+        m.get('https://api.listenbrainz.org/1/stats/user/alice/artists',
+              status_code=404, json={'error': 'User not found'})
+
+        with self.assertRaises(errors.ListenBrainzAPIException) as exc:
+            self.client.get_user_artists('alice')
+        self.assertEqual(exc.exception.status_code, 404)
+
     @mock.patch('liblistenbrainz.client.requests.Session.get')
     def test_get_user_recommendation_recordings(self, mock_requests_get):
         mock_requests_get.return_value = mock.MagicMock()
