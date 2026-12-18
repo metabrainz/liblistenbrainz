@@ -97,7 +97,8 @@ class Listen:
         self.artist_mbids = artist_mbids or []
         self.release_mbid = release_mbid
         self.tags = tags or []
-        self.release_group_mbid = release_group_mbid or []
+        # One MusicBrainz id, or None. An empty list made a missing id look present.
+        self.release_group_mbid = release_group_mbid or None
         self.work_mbids = work_mbids or []
         self.tracknumber = tracknumber
         self.spotify_id = spotify_id
