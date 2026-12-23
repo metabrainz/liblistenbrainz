@@ -51,3 +51,7 @@ class TooManyListensException(InvalidSubmitListensPayloadException):
 
 class ListenedAtInPlayingNowException(InvalidSubmitListensPayloadException):
     pass
+
+
+class MissingListenedAtException(InvalidSubmitListensPayloadException):
+    pass
