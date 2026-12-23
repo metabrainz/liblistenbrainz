@@ -225,6 +225,17 @@ class ListenBrainzClientTestCase(unittest.TestCase):
         with self.assertRaises(errors.ListenedAtInPlayingNowException):
             self.client.submit_playing_now(listen)
 
+        # test that we require timestamps for single and import listens
+        listen_without_ts = liblistenbrainz.Listen(
+            track_name='test_track',
+            artist_name='test_artist',
+        )
+        with self.assertRaises(errors.MissingListenedAtException):
+            self.client.submit_single_listen(listen_without_ts)
+
+        with self.assertRaises(errors.MissingListenedAtException):
+            self.client.submit_multiple_listens([listen, listen_without_ts])
+
     @requests_mock.Mocker()
     def test_set_auth_token_invalid_token(self, m):
         m.get('https://api.listenbrainz.org/1/validate-token', json={'valid': False})

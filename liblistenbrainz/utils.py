@@ -32,6 +32,11 @@ def _validate_submit_listens_payload(listen_type, listens):
     if listen_type == LISTEN_TYPE_PLAYING_NOW and listens[0].listened_at is not None:
         raise errors.ListenedAtInPlayingNowException("There is a listened_at field in a listen meant to be sent as `playing_now`")
 
+    if listen_type in (LISTEN_TYPE_SINGLE, LISTEN_TYPE_IMPORT):
+        for listen in listens:
+            if listen.listened_at is None:
+                raise errors.MissingListenedAtException(f"There is a missing listened_at field in a listen meant to be sent as `{listen_type}`")
+
 
 def _convert_api_payload_to_listen(data):
     track_metadata = data['track_metadata']
