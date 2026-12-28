@@ -54,4 +54,5 @@ def _convert_api_payload_to_listen(data):
         additional_info=additional_info,
         username=data.get('username'),
         recording_msid=data.get('recording_msid'),
+        mbid_mapping=track_metadata.get('mbid_mapping'),
     )

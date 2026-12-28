@@ -23,6 +23,7 @@ import unittest
 import uuid
 
 from liblistenbrainz import errors
+from liblistenbrainz.utils import _convert_api_payload_to_listen
 from unittest import mock
 
 TEST_DATA_DIR = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'testdata')
@@ -151,6 +152,50 @@ class ListenBrainzClientTestCase(unittest.TestCase):
             '/1/user/iliekcomputers/playing-now',
         )
         self.assertIsNone(received_listen)
+
+    def test_client_get_listens_exposes_mbid_mapping(self):
+        self.client._get = mock.MagicMock()
+        with open(os.path.join(TEST_DATA_DIR, 'get_listens_with_mbid_mapping_response.json')) as f:
+            response_json = json.load(f)
+        self.client._get.return_value = response_json
+        received_listens = self.client.get_listens('naptime_oclock')
+        expected_listens = response_json['payload']['listens']
+
+        # a listen that ListenBrainz has mapped to MusicBrainz exposes the whole mapping
+        mapping = received_listens[0].mbid_mapping
+        self.assertEqual(mapping, expected_listens[0]['track_metadata']['mbid_mapping'])
+        self.assertEqual(mapping['recording_mbid'], '6511bc70-661a-48fb-a751-c23a0ee86331')
+        self.assertEqual(mapping['artists'][0]['artist_credit_name'], 'Run the Jewels')
+
+        # a listen without a mapping gets an empty dict, like additional_info
+        self.assertEqual(received_listens[1].mbid_mapping, {})
+
+    def test_listen_mbid_mapping_defaults(self):
+        self.assertEqual(liblistenbrainz.Listen(track_name='Fade', artist_name='Kanye West').mbid_mapping, {})
+
+        # the API may send the key with a null value for listens it could not map
+        listen = _convert_api_payload_to_listen({
+            'listened_at': 1587245842,
+            'track_metadata': {
+                'track_name': 'Harbour',
+                'artist_name': 'SOHN',
+                'mbid_mapping': None,
+            },
+        })
+        self.assertEqual(listen.mbid_mapping, {})
+
+    def test_mbid_mapping_not_in_submit_payload(self):
+        # mbid_mapping is computed by ListenBrainz, so it must never be sent back on submit
+        listen = liblistenbrainz.Listen(
+            track_name='Fade',
+            artist_name='Kanye West',
+            listened_at=1587245842,
+            mbid_mapping={'recording_mbid': '6511bc70-661a-48fb-a751-c23a0ee86331'},
+        )
+        payload = listen._to_submit_payload()
+        self.assertNotIn('mbid_mapping', payload)
+        self.assertNotIn('mbid_mapping', payload['track_metadata'])
+        self.assertNotIn('additional_info', payload['track_metadata'])
 
     @requests_mock.Mocker()
     def test_submit_single_listen(self, m):

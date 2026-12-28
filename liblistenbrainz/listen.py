@@ -44,6 +44,7 @@ class Listen:
         additional_info=None,
         username=None,
         recording_msid=None,
+        mbid_mapping=None,
     ):
         """ Creates a Listen.
 
@@ -86,6 +87,11 @@ class Listen:
         :type username: str, optional
         :param recording_msid: the MSID of this listen's recording
         :type recording_msid: str, optional
+        :param mbid_mapping: the MusicBrainz IDs that ListenBrainz has matched this listen to, as returned
+            in ``track_metadata.mbid_mapping`` by the API (for example ``recording_mbid``, ``artist_mbids``,
+            ``artists``, ``release_mbid``, ``release_group_mbid`` and ``caa_release_mbid``). ListenBrainz
+            computes this itself, so it is read-only data: it is never sent when submitting a listen.
+        :type mbid_mapping: dict, optional
         :return: A listen object with the passed properties
         :rtype: Listen
         """
@@ -106,6 +112,7 @@ class Listen:
         self.additional_info = additional_info or {}
         self.username = username
         self.recording_msid = recording_msid
+        self.mbid_mapping = mbid_mapping or {}
 
 
     def _to_submit_payload(self):
