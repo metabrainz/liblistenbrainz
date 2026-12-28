@@ -1,0 +1,59 @@
+{
+    "payload": {
+        "count": 2,
+        "latest_listen_ts": 1772735600,
+        "listens": [
+            {
+                "listened_at": 1772735600,
+                "recording_msid": "5f0c1c2e-6e7b-4d1a-9b1e-2f4b1c9d8a10",
+                "track_metadata": {
+                    "additional_info": {
+                        "listening_from": "spotify"
+                    },
+                    "artist_name": "Run the Jewels",
+                    "mbid_mapping": {
+                        "artist_mbids": [
+                            "a80c5dc5-b12e-4667-9f5a-b568961f3839"
+                        ],
+                        "artists": [
+                            {
+                                "artist_credit_name": "Run the Jewels",
+                                "artist_mbid": "a80c5dc5-b12e-4667-9f5a-b568961f3839",
+                                "join_phrase": ""
+                            }
+                        ],
+                        "caa_id": 15519472273,
+                        "caa_release_mbid": "81e91532-5a68-4d05-b21d-35ffb8aaac5a",
+                        "recording_mbid": "6511bc70-661a-48fb-a751-c23a0ee86331",
+                        "recording_name": "A Report to the Shareholders / Kill Your Masters",
+                        "release_group_mbid": "d568d976-f77d-4283-964b-79f100c693f0",
+                        "release_mbid": "a20c774f-7682-49fd-98e4-c56016430eae",
+                        "url_rels": [
+                            {
+                                "type": "free streaming",
+                                "url": "https://open.spotify.com/track/2VHG9dSgkbx9aodlAcdW6H"
+                            }
+                        ]
+                    },
+                    "release_name": "RTJ4",
+                    "track_name": "A Report to the Shareholders / Kill Your Masters"
+                },
+                "user_name": "naptime_oclock"
+            },
+            {
+                "listened_at": 1772735300,
+                "recording_msid": "8d3e7a4f-2b61-4c0e-a5d9-6e1f3b7c2a94",
+                "track_metadata": {
+                    "additional_info": {
+                        "listening_from": "spotify"
+                    },
+                    "artist_name": "SOHN",
+                    "release_name": "Rennen",
+                    "track_name": "Primary"
+                },
+                "user_name": "naptime_oclock"
+            }
+        ],
+        "user_id": "naptime_oclock"
+    }
+}
